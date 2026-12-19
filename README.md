@@ -122,6 +122,31 @@ The backend contains modules for:
 - Twilio integrations
 - Typeform integrations
 
+## Architecture
+
+The backend follows a modular NestJS architecture. Frontend clients communicate with the NestJS API, which coordinates authentication, business modules, database access, file storage, and external service integrations.
+
+```mermaid
+flowchart TD
+    Client["Frontend Clients"]
+    API["NestJS Backend API"]
+    Modules["Feature Modules"]
+    DB[("MySQL Database")]
+    Storage[("AWS S3 Storage")]
+    Services["External Services"]
+
+    Client --> API
+    API --> Modules
+    Modules --> DB
+    Modules --> Storage
+    Modules --> Services
+
+    Services --> Stripe["Stripe"]
+    Services --> Twilio["Twilio"]
+    Services --> Email["Email Service"]
+    Services --> Typeform["Typeform"]
+```
+
 ## Project Structure
 
 ```text

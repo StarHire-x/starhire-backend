@@ -1,73 +1,172 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+# StarHire Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Backend API for the StarHire platform, built with NestJS and TypeScript.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+The application supports job listings, job applications, recruiters, companies, job seekers, documents, messaging, forums, events, payments, commissions, reviews, file uploads, email, and other platform services.
 
-## Description
+## Tech Stack
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- Node.js
+- TypeScript
+- NestJS
+- MySQL
+- TypeORM
+- Socket.IO
+- JWT and bcrypt
+- AWS S3
+- Stripe
+- Twilio
+- Nodemailer
+- Jest and Supertest
+
+## Prerequisites
+
+Before getting started, install:
+
+- Node.js
+- npm
+- MySQL
+
+You will also need credentials for any external services used by your environment, such as AWS, Stripe, Twilio, and email services.
 
 ## Installation
 
 ```bash
-$ npm install
+git clone https://github.com/StarHire-x/starhire-backend.git
+cd starhire-backend
+npm install
 ```
 
-## Running the app
+## Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+DB_HOST_URL=localhost
+DB_PORT=3306
+DB_USERNAME=your_mysql_username
+DB_PASSWORD=your_mysql_password
+DB_NAME=starhire
+
+FRONTEND_CLIENT=http://localhost:3001
+FRONTEND_ADMIN=http://localhost:3000
+CLIENT_DEPLOYED=
+```
+
+Add the required credentials for AWS, Stripe, Twilio, email, and other integrations used by your environment.
+
+Never commit `.env` files or secret credentials to the repository.
+
+## Running the Application
+
+### Development
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm run start:dev
 ```
 
-## Test
+The backend runs on port `8080` by default.
+
+### Other Commands
 
 ```bash
-# unit tests
-$ npm run test
+# Start the application
+npm run start
 
-# e2e tests
-$ npm run test:e2e
+# Build the application
+npm run build
 
-# test coverage
-$ npm run test:cov
+# Run the production build
+npm run start:prod
+
+# Format the source code
+npm run format
+
+# Run linting
+npm run lint
 ```
 
-## Support
+## Testing
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```bash
+# Run unit tests
+npm test
 
-## Stay in touch
+# Run tests in watch mode
+npm run test:watch
 
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+# Run end-to-end tests
+npm run test:e2e
+
+# Generate test coverage
+npm run test:cov
+```
+
+## Main Features
+
+The backend contains modules for:
+
+- User management and authentication
+- Job seekers, recruiters, and companies
+- Job listings and job applications
+- Job preferences and work experience
+- Job assignments and saved job listings
+- Document management and PDF generation
+- File uploads
+- Chat and chat messages
+- Forum categories, posts, and comments
+- Events and event registration
+- Payments, invoices, and commissions
+- Reviews and support tickets
+- Email notifications
+- Twilio integrations
+- Typeform integrations
+
+## Project Structure
+
+```text
+src/
+├── app.module.ts
+├── main.ts
+├── users/
+├── job-listing/
+├── job-application/
+├── recruiter/
+├── corporate/
+├── job-seeker/
+├── chat/
+├── forum-posts/
+├── event-listing/
+├── payment/
+└── ...
+```
+
+## Database
+
+The application uses MySQL with TypeORM.
+
+The current configuration enables automatic schema synchronization. Review this setting before deploying to production and consider using a controlled migration strategy for production databases.
+
+The database timezone is configured as `+08:00`.
+
+## API
+
+The backend API runs at:
+
+```text
+http://localhost:8080
+```
+
+API routes, request bodies, and response formats can be found in the controllers and DTOs under the `src/` directory.
+
+## Security Notes
+
+- Keep all environment variables private.
+- Use separate credentials for development, staging, and production.
+- Review the configured CORS origins before deployment.
+- Avoid enabling automatic database synchronization in production.
+- Rotate third-party credentials regularly.
 
 ## License
 
-Nest is [MIT licensed](LICENSE).
+This project is currently private and does not have a public license.

@@ -130,13 +130,16 @@ The backend follows a modular NestJS architecture. Frontend clients communicate 
 flowchart TD
     Client["Frontend Clients"]
     API["NestJS Backend API"]
+    WS["WebSocket Gateway (Socket.IO)"]
     Modules["Feature Modules"]
     DB[("MySQL Database")]
     Storage[("AWS S3 Storage")]
     Services["External Services"]
 
     Client --> API
+    Client <--> WS
     API --> Modules
+    WS --> Modules
     Modules --> DB
     Modules --> Storage
     Modules --> Services
